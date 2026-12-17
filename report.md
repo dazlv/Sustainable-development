@@ -71,9 +71,44 @@ I went through exercises 1-3 and followed all the instructions, which helped me 
 
 ### What I did
 
+I practiced how to analyse the code to see which tests are needed aswell as how to write them. Some parts taht I found interesting were ways to write tests, for example instead of writing a new test function for each separate value, we can do all of them in one test. Below are some that I found interesting:
+
+```python
+@pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
+    game.die = FakeDie(value)
+
+    game.roll()
+
+    assert game.turn_total == value
+
+
+@pytest.mark.parametrize(
+    ("rolls", "turn_total"),
+    [
+        ([4], 4),
+        ([5, 3], 8),
+        ([6, 6, 6], 18),
+        ([2, 2, 2, 2, 2, 2], 12),  # many small rolls
+    ],
+)
+def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total):
+    game.die = FakeDie(*rolls)
+
+    for _ in rolls:
+        game.roll()
+
+    assert game.turn_total == turn_total
+```
+
+Later I did coverage while following the instructions and while it showed that `game.py` had 100% coverage, I still had failing test, which was due to game not accounting for score being the same as the goal. It was fixed by checking if score is larger or equal to goal instead of only larger.
+
 ### An open question
 
+This exercise makes me think. Why does coverage show 100% if there are still things to test?
 ### What I think now
+
+I think coverage metrics are more important when they show that the percentage is less than 100 than if it were 100, because if it is not full coverage then it makes me go back and re-read which tests could be missing, but when it shows 100% then it feels like all tests are done and everything is accounted for.
 
 ## 4 TDD
 

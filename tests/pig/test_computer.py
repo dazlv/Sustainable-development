@@ -44,7 +44,7 @@ def test_hold_at_20_when_the_turn_total_is_20(game):
 
 
 @pytest.mark.parametrize(("turn_total", "expected"), [(19, True), (25, False)])
-def test_hold_at_20_rolls_when_the_turn_total_is_19_and_holds_at_25(game, turn_total, expected):
+def test_hold_at_20_rolls_depending_on_turn_total(game, turn_total, expected):
     strategy = HoldAt(20)
     game.turn_total = turn_total
 

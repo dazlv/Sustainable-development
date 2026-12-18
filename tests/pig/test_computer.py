@@ -2,8 +2,8 @@
 Tests for pig.computer: a computer player for Pig, built test first.
 
 HoldAt
-[]  1. HoldAt(20) rolls when the turn total is 0
-[]  2. HoldAt(20) holds when the turn total is 20
+[x]  1. HoldAt(20) rolls when the turn total is 0
+[x]  2. HoldAt(20) holds when the turn total is 20
 []  3. HoldAt(20) rolls when the turn total is 19, and holds at 25
 []  4. the limit is 20 by default
 []  5. the limit can be chosen: HoldAt(10) holds at 10
@@ -41,3 +41,11 @@ def test_hold_at_20_when_the_turn_total_is_20(game):
     game.turn_total = 20
 
     assert not strategy.wants_to_roll(game)
+
+
+@pytest.mark.parametrize(("turn_total", "expected"), [(19, True), (25, False)])
+def test_hold_at_20_rolls_when_the_turn_total_is_19_and_holds_at_25(game, turn_total, expected):
+    strategy = HoldAt(20)
+    game.turn_total = turn_total
+
+    assert strategy.wants_to_roll(game) == expected

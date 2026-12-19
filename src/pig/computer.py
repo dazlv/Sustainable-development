@@ -18,7 +18,8 @@ class HoldAt:
         return not (reached_limit or holding_wins)
 
 
-def play_turn(game, strategy):
+def play_turn(game: PigGame, strategy: HoldAt) -> None:
+    """Play turn depending on strategy"""
     while strategy.wants_to_roll(game):
         game.roll()
 

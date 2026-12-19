@@ -12,7 +12,7 @@ HoldAt
 
 play_turn
 [x]  8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
-[]  9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
+[x]  9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
 [] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 [] 11. can win the game: score 95, a 6, and Ada has won
 [] 12. two computer players play a whole game to the end
@@ -91,7 +91,6 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
     assert game.player == "Bo"
 
 
-@pytest.mark.xfail(strict=True, reason="play_turn does not stop when rolled 1 yet")
 def test_play_does_not_hold_rolled_1(game, fake_die):
     game.die = fake_die(5, 1)
 

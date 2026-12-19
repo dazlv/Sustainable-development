@@ -20,7 +20,9 @@ class HoldAt:
 
 def play_turn(game: PigGame, strategy: HoldAt) -> None:
     """Play turn depending on strategy"""
-    while strategy.wants_to_roll(game):
+    player = game.player
+    while strategy.wants_to_roll(game) and game.player == player:
         game.roll()
 
-    game.hold()
+    if game.player == player:
+        game.hold()

@@ -116,8 +116,46 @@ I think coverage metrics are more important when they show that the percentage i
 
 ### What I did
 
-### An open question
+In this exercise I did Test Driven Development where I had to write tests for code that did not exist. I first wrote a test, for example:
 
+```python
+def test_play_turn_returns_list_of_rolled_values(game, fake_die):
+    game.die = fake_die(6, 6, 6, 4)
+
+    rolled_list = play_turn(game, HoldAt(20))
+
+    assert rolled_list == [6, 6, 6, 4]
+```
+
+I then checked if the test would pass, if it did not, then I added xFail mark:
+
+```python
+@pytest.mark.xfail(strict=True, reason="Some reason")
+```
+
+Adding a mark made the test pass as xfail even though I still did not have the actual implementation. Then I commited this code as Red so that I could check what needs to be done when I come back to coding.
+
+Once that was done then I added the implementation that would make the test pass:
+
+```python
+def play_turn(game: PigGame, strategy: HoldAt) -> list[int]:
+    """Play turn depending on strategy and returns rolled dice values"""
+    player = game.player
+    rolled_values = []
+    while game.player == player and strategy.wants_to_roll(game):
+        roll_value = game.roll()
+        rolled_values.append(roll_value)
+
+    if game.player == player:
+        game.hold()
+
+    return rolled_values
+```
+
+Ofcourse can't forget to refactor the code if neccessary. This time there was minimal refactoring, mostly Type hints, docstrigns and minimal code changes.
+
+### An open question
+I am not entirely sure about this one. If I test a different functionality for the same test method and it passes without a fail, should I force a fail and commit or only commit green marker? Would it bring any value?
 ### What I think now
 
 ## 5 Code that is hard to test

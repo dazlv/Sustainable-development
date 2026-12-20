@@ -18,8 +18,8 @@ class HoldAt:
         return not (reached_limit or holding_wins)
 
 
-def play_turn(game: PigGame, strategy: HoldAt) -> None:
-    """Play turn depending on strategy"""
+def play_turn(game: PigGame, strategy: HoldAt) -> list[int]:
+    """Play turn depending on strategy and returns rolled dice values"""
     player = game.player
     rolled_values = []
     while game.player == player and strategy.wants_to_roll(game):

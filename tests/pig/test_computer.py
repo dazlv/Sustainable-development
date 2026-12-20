@@ -91,7 +91,7 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
     assert game.player == "Bo"
 
 
-def test_play_does_not_hold_rolled_1(game, fake_die):
+def test_play_turn_does_not_hold_rolled_1(game, fake_die):
     game.die = fake_die(5, 1)
 
     play_turn(game, HoldAt(20))
@@ -100,7 +100,7 @@ def test_play_does_not_hold_rolled_1(game, fake_die):
     assert game.player == "Bo"
 
 
-def test_play_returns_list_of_rolled_values(game, fake_die):
+def test_play_turn_returns_list_of_rolled_values(game, fake_die):
     game.die = fake_die(6, 6, 6, 4)
 
     rolled_list = play_turn(game, HoldAt(20))
@@ -116,6 +116,9 @@ def test_play_turn_can_win_game(game, fake_die):
 
     assert game.scores["Ada"] == 101
     assert game.winner == "Ada"
+
+
+"""Game test"""
 
 
 def test_a_game_between_two_computer_players_ends():

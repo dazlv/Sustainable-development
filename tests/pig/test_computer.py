@@ -98,3 +98,12 @@ def test_play_does_not_hold_rolled_1(game, fake_die):
 
     assert game.scores["Ada"] == 0
     assert game.player == "Bo"
+
+
+@pytest.mark.xfail(strict=True, reason="play_test does not return a list of rolled values yet")
+def test_play_returns_list_of_rolled_values(game, fake_die):
+    game.die = fake_die(6, 6, 6, 4)
+
+    rolled_list = play_turn(game, HoldAt(20))
+
+    assert rolled_list == [6, 6, 6, 4]

@@ -154,6 +154,8 @@ def play_turn(game: PigGame, strategy: HoldAt) -> list[int]:
 
 Ofcourse can't forget to refactor the code if neccessary. This time there was minimal refactoring, mostly Type hints, docstrigns and minimal code changes.
 
+To summarise, actually even though this exercise was very time consuming, I enjoyed it and it was easier to build code after making the tests first.
+
 ### An open question
 I am not entirely sure about this one. If I test a different functionality for the same test method and it passes without a fail, should I force a fail and commit or only commit green marker? Would it bring any value?
 ### What I think now
@@ -167,8 +169,51 @@ characterisation tests, seams, test doubles and monkeypatch.
 
 ### What I did
 
-### An open question
+In this exercise I wrote characterization tests where I wrote how the game works and not how it should work. This was important to remember, because often when I write code then I test the code in a way I know it should work and not how the current implementation works. Doing this I was able to find some bugs, mostly for inputs, where it was asked to roll or hold.
 
+Then I further worked on seams, which were the most difficult and time consuming so far. It was difficult to keep track where I changed parameters, because I started doing both computer and human roll function editing at the same time. I also had to find out where some parameters were missing in order to pass the right values.
+
+Here is an example of seam that I did:
+
+```python
+def play(roll=roll_die, pause: float = 0.5, ask=input, say=print) -> str:
+    """Play the game and return winner"""
+    player_score = 0
+    computer_score = 0
+
+    say(f"Pig: the first to {GOAL} wins. A 1 loses your turn total.")
+    while True:
+        player_score = human_turn(player_score, roll, ask, say)
+        if player_score >= GOAL:
+            say("You win!")
+            return "you"
+        computer_score = computer_turn(computer_score, roll, pause, say)
+        if computer_score >= GOAL:
+            say("The computer wins.")
+            return "computer"
+        say(f"You have {player_score}, the computer {computer_score}.")
+```
+
+Human and Computer had different parameters, aswell as play method itself.
+
+After being done with the seams, I ran tests to see that old tests were working and also wrote new tests to see that seams and new return values were working properly.
+
+```python
+@pytest.mark.parametrize(
+    ("rolls", "replies", "expected_winner"),
+    [([6] * 17, ["r"] * 17 + ["h"], "you"), ([6] * 17, ["h"] * 5, "computer")],
+)
+def test_returns_a_winner(rolls, replies, expected_winner):
+    said = []
+
+    output = play(roll=dice(*rolls), pause=0, ask=answers(*replies), say=said.append)
+
+    assert output == expected_winner
+```
+
+
+### An open question
+I wonder if it is neccessary to have 100% coverage? I received 89% coverage score, because main method was not tested.
 ### What I think now
 
 ## 6 Clean code

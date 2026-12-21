@@ -54,3 +54,18 @@ def test_rolling_one_loses_turn_total(run):
         "You have 0, the computer 0.\n"
         "Your turn total is 0. Roll or hold? [r/h] "
     )
+
+
+@pytest.mark.parametrize(
+    ("inputs", "expected"),
+    [
+        ("r", "You rolled a 6."),
+        ("2", "You rolled a 6."),
+        ("", "You rolled a 6."),
+        ("H", "You hold. Your score is 0."),
+        ("h", "You hold. Your score is 0."),
+    ],
+)
+def test_different_inputs_for_rolling_answers(run, inputs, expected):
+    output = run([inputs], [6, 1])
+    assert expected in output
